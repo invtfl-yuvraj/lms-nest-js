@@ -1,4 +1,9 @@
-import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+/* eslint-disable no-useless-catch */
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { RegisterDto } from '../auth/dto/registerUser.dto';
 import { InjectModel } from '@nestjs/mongoose';
 import { User } from './schemas/user.schema';
@@ -37,7 +42,7 @@ export class UserService {
       }
       return { sub: user._id, email: user.email, password: user.password };
     } catch (error) {
-        throw error;
+      throw error;
     }
   }
 
@@ -49,6 +54,19 @@ export class UserService {
         throw new NotFoundException(`User with ID ${userId} not found`);
       }
       return user;
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  async getUserRole(userId: string) {
+    try {
+      const user = await this.userModel.findById(userId).select('role');
+
+      if (!user) {
+        throw new NotFoundException(`User with ID ${userId} not found`);
+      }
+      return user.role;
     } catch (error) {
       throw error;
     }
